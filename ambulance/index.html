@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ambulance Live Monitoring</title>
+</head>
+
+<body>
+
+<h1>Ambulance Live Monitoring</h1>
+
+<button onclick="sendData()">Send Ambulance Data</button>
+
+<h2>Hospital Updates</h2>
+
+<div id="output"></div>
+
+<script>
+
+const ws = new WebSocket("ws://localhost:8080");
+
+ws.onopen = function() {
+    console.log("Connected to server");
+};
+
+ws.onmessage = function(event) {
+
+    const data = JSON.parse(event.data);
+
+    document.getElementById("output").innerHTML +=
+        "<p>Ambulance: " + data.id +
+        " | Location: " + data.location +
+        " | Heart Rate: " + data.heartRate +
+        "</p>";
+};
+
+function sendData() {
+
+    const data = {
+        id: "AMB101",
+        location: "Chennai",
+        heartRate: 90
+    };
+
+    ws.send(JSON.stringify(data));
+}
+
+</script>
+
+</body>
+</html>
